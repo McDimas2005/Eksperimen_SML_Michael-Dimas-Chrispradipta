@@ -1,0 +1,46 @@
+name: Automated Data Preprocessing
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run preprocessing automation
+        run: python preprocessing/automate_Michael_Dimas_Chrispradipta.py
+
+      - name: Verify generated files
+        run: |
+          test -s breast_cancer_preprocessing/breast_cancer_preprocessed.csv
+          test -s breast_cancer_preprocessing/train.csv
+          test -s breast_cancer_preprocessing/test.csv
+
+      - name: Upload processed dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: breast-cancer-preprocessed
+          path: breast_cancer_preprocessing/*.csv
+
+      - name: Commit updated processed datasets
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: update automated preprocessing outputs"
+          file_pattern: breast_cancer_preprocessing/*.csv

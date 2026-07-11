@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# MLflow local tracking
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local validation artifacts
+Membangun_model/
+Monitoring dan Logging/
+Workflow-CI/
+SMSML_Michael-Dimas-Chrispradipta/
